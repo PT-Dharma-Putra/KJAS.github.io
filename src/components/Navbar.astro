@@ -23,55 +23,111 @@
     </div>
 
     <!-- Desktop Menu -->
-    <div class="hidden md:flex items-center gap-8">
+    <div class="hidden md:flex items-center gap-6 lg:gap-8">
       <a
         href="/#home"
+        data-i18n="nav.home"
         class="text-sm font-medium text-slate-600 hover:text-primary transition-colors uppercase tracking-wider"
       >
         Home
       </a>
       <a
         href="/#about"
+        data-i18n="nav.about"
         class="text-sm font-medium text-slate-600 hover:text-primary transition-colors uppercase tracking-wider"
       >
         About Us
       </a>
       <a
         href="/#services"
+        data-i18n="nav.services"
         class="text-sm font-medium text-slate-600 hover:text-primary transition-colors uppercase tracking-wider"
       >
         Services
       </a>
       <a
         href="/#product"
+        data-i18n="nav.product"
         class="text-sm font-medium text-slate-600 hover:text-primary transition-colors uppercase tracking-wider"
       >
         Product
       </a>
       <a
         href="/#project"
+        data-i18n="nav.project"
         class="text-sm font-medium text-slate-600 hover:text-primary transition-colors uppercase tracking-wider"
       >
         Project
       </a>
       <a
         href="/articles"
+        data-i18n="nav.articles"
         class="text-sm font-medium text-slate-600 hover:text-primary transition-colors uppercase tracking-wider"
       >
         Articles
       </a>
+
+      <!-- Language Switcher (Desktop) -->
+      <div
+        class="inline-flex items-center rounded-full border border-primary/20 bg-white/70 p-0.5 shadow-sm"
+        role="group"
+        aria-label="Language switcher"
+      >
+        <button
+          type="button"
+          data-lang-switch="id"
+          aria-pressed="false"
+          class="px-2.5 py-1 rounded-full text-xs font-semibold tracking-wider text-slate-600 hover:text-primary transition-all duration-200"
+        >
+          ID
+        </button>
+        <button
+          type="button"
+          data-lang-switch="en"
+          aria-pressed="true"
+          class="px-2.5 py-1 rounded-full text-xs font-semibold tracking-wider bg-primary text-white shadow-sm transition-all duration-200"
+        >
+          EN
+        </button>
+      </div>
+
       <a
         href="https://wa.me/6281128507788"
-        class="bg-primary text-white px-5 py-2 rounded-full text-sm font-medium hover:bg-primary/90 transition-all shadow-md hover:shadow-lg transform hover:-translate-y-0.5"
+        data-i18n="nav.contact"
+        class="bg-primary text-white px-5 py-2 rounded-full text-sm font-medium hover:bg-primary/90 transition-all shadow-md hover:shadow-lg transform hover:-translate-y-0.5 whitespace-nowrap"
       >
         Contact Us
       </a>
     </div>
 
-    <!-- Mobile Menu Button -->
-    <button id="menu-toggle" class="p-2 text-primary md:hidden">
-      <span class="material-icons-outlined">menu</span>
-    </button>
+    <!-- Mobile Controls -->
+    <div class="flex items-center gap-2 md:hidden">
+      <div
+        class="inline-flex items-center rounded-full border border-primary/20 bg-white/80 p-0.5 shadow-sm"
+        role="group"
+        aria-label="Language switcher"
+      >
+        <button
+          type="button"
+          data-lang-switch="id"
+          aria-pressed="false"
+          class="px-2.5 py-1 rounded-full text-[11px] font-semibold tracking-wider text-slate-600 hover:text-primary transition-all duration-200"
+        >
+          ID
+        </button>
+        <button
+          type="button"
+          data-lang-switch="en"
+          aria-pressed="true"
+          class="px-2.5 py-1 rounded-full text-[11px] font-semibold tracking-wider bg-primary text-white shadow-sm transition-all duration-200"
+        >
+          EN
+        </button>
+      </div>
+      <button id="menu-toggle" class="p-2 text-primary">
+        <span class="material-icons-outlined">menu</span>
+      </button>
+    </div>
   </div>
 </nav>
 
@@ -87,48 +143,56 @@
   <div class="flex flex-col items-center gap-8">
     <a
       href="/#home"
+      data-i18n="nav.home"
       class="mobile-link text-3xl font-display font-bold text-slate-800 hover:text-primary transition-colors"
     >
       Home
     </a>
     <a
       href="/#about"
+      data-i18n="nav.about"
       class="mobile-link text-3xl font-display font-bold text-slate-800 hover:text-primary transition-colors"
     >
       About Us
     </a>
     <a
       href="/#services"
+      data-i18n="nav.services"
       class="mobile-link text-3xl font-display font-bold text-slate-800 hover:text-primary transition-colors"
     >
       Services
     </a>
     <a
       href="/#product"
+      data-i18n="nav.product"
       class="mobile-link text-3xl font-display font-bold text-slate-800 hover:text-primary transition-colors"
     >
       Product
     </a>
     <a
       href="/#project"
+      data-i18n="nav.project"
       class="mobile-link text-3xl font-display font-bold text-slate-800 hover:text-primary transition-colors"
     >
       Project
     </a>
     <a
       href="/#workflow"
+      data-i18n="nav.workflow"
       class="mobile-link text-3xl font-display font-bold text-slate-800 hover:text-primary transition-colors"
     >
       Work Flow
     </a>
     <a
       href="/articles"
+      data-i18n="nav.articles"
       class="mobile-link text-3xl font-display font-bold text-slate-800 hover:text-primary transition-colors"
     >
       Articles
     </a>
     <a
       href="/#contact"
+      data-i18n="nav.contact"
       class="mobile-link text-3xl font-display font-bold text-slate-800 hover:text-primary transition-colors"
     >
       Contact Us

@@ -5,19 +5,31 @@ import Footer from "../components/Footer.astro";
 import { productCategories } from "../data/products";
 
 // Extract unique categories for the filter
-const categories = ["ALL", "Sofa", "Chair", "Table", "Bench"];
+const categories = [
+  { key: "ALL", i18nKey: "products.filterAll" },
+  { key: "Sofa", i18nKey: "products.filterSofa" },
+  { key: "Chair", i18nKey: "products.filterChair" },
+  { key: "Table", i18nKey: "products.filterTable" },
+  { key: "Bench", i18nKey: "products.filterBench" },
+];
 ---
 
-<Layout title="KJAS Products | All Collections">
+<Layout title="KJAS Products | All Collections" titleKey="meta.productsTitle">
   <Navbar />
   <main class="pt-32 pb-24 bg-zinc-50 min-h-screen">
     <div class="max-w-7xl mx-auto px-6">
       
       <div class="mb-16 text-center">
-        <h1 class="font-display text-5xl md:text-6xl font-bold text-primary mb-6 tracking-tight">
+        <h1
+          data-i18n="products.pageTitle"
+          class="font-display text-5xl md:text-6xl font-bold text-primary mb-6 tracking-tight"
+        >
           Our Collection
         </h1>
-        <p class="text-slate-600 max-w-2xl mx-auto text-lg leading-relaxed">
+        <p
+          data-i18n="products.pageSubtitle"
+          class="text-slate-600 max-w-2xl mx-auto text-lg leading-relaxed"
+        >
           Explore our complete range of premium furniture, crafted with precision and elegance to elevate your space.
         </p>
       </div>
@@ -28,13 +40,14 @@ const categories = ["ALL", "Sofa", "Chair", "Table", "Bench"];
           categories.map((category) => (
             <button
               class={`filter-btn px-6 py-2 rounded-full text-sm font-medium tracking-wider transition-all duration-300 border border-primary/20 hover:bg-primary hover:text-white ${
-                category === "ALL"
+                category.key === "ALL"
                   ? "bg-primary text-white shadow-lg shadow-primary/30"
                   : "bg-white text-primary hover:shadow-lg"
               }`}
-              data-category={category}
+              data-category={category.key}
+              data-i18n={category.i18nKey}
             >
-              {category}
+              {category.key}
             </button>
           ))
         }
@@ -77,7 +90,7 @@ const categories = ["ALL", "Sofa", "Chair", "Table", "Bench"];
        <div class="mt-20 flex justify-center">
         <a href="/#home" class="flex items-center gap-2 text-primary font-medium hover:gap-4 transition-all uppercase tracking-wide group">
           <span class="material-icons-outlined group-hover:-translate-x-1 transition-transform">west</span>
-          <span>Back to Home</span>
+          <span data-i18n="products.backToHome">Back to Home</span>
         </a>
       </div>
 
@@ -125,7 +138,7 @@ const categories = ["ALL", "Sofa", "Chair", "Table", "Bench"];
           </h3>
           <div class="space-y-6 md:space-y-8 text-[#5D4037]">
             <div class="bg-white/50 p-5 md:p-6 rounded-2xl border border-[#8B4513]/5">
-              <p class="font-bold text-[10px] md:text-xs uppercase tracking-widest text-[#8B4513]/60 mb-2 md:mb-3">Description</p>
+              <p data-i18n="products.descriptionLabel" class="font-bold text-[10px] md:text-xs uppercase tracking-widest text-[#8B4513]/60 mb-2 md:mb-3">Description</p>
               <p
                 id="modal-description"
                 class="text-sm md:text-base leading-relaxed opacity-90 font-light"
@@ -133,7 +146,7 @@ const categories = ["ALL", "Sofa", "Chair", "Table", "Bench"];
               </p>
             </div>
             <div class="bg-white/50 p-5 md:p-6 rounded-2xl border border-[#8B4513]/5">
-              <p class="font-bold text-[10px] md:text-xs uppercase tracking-widest text-[#8B4513]/60 mb-2 md:mb-3">Dimensions</p>
+              <p data-i18n="products.dimensionsLabel" class="font-bold text-[10px] md:text-xs uppercase tracking-widest text-[#8B4513]/60 mb-2 md:mb-3">Dimensions</p>
               <p id="modal-dimensions" class="text-lg md:text-xl font-medium tracking-wide font-display text-[#8B4513]">
               </p>
             </div>
@@ -152,6 +165,8 @@ const categories = ["ALL", "Sofa", "Chair", "Table", "Bench"];
   import "swiper/css/navigation";
   import "swiper/css/thumbs";
   import "swiper/css/effect-fade";
+  import { getLang, t } from "../scripts/i18n.js";
+  import { categoryTranslations } from "../i18n/translations.js";
 
   function initPage() {
     // --- Filter Logic ---
@@ -204,6 +219,38 @@ const categories = ["ALL", "Sofa", "Chair", "Table", "Bench"];
 
     let gallerySwiper = null;
     let thumbsSwiper = null;
+    let activeProductData = null;
+
+    function renderModalText(data) {
+      if (!data) return;
+      const lang = getLang();
+      const name = data.name || t("products.unnamedProduct", lang);
+      const id = data.id || "N/A";
+      const categoryLabel =
+        (data.category && categoryTranslations[lang]?.[data.category]) ||
+        data.category ||
+        t("products.collectionFallback", lang);
+
+      if (modalTitle) {
+        modalTitle.innerHTML = `<span class="block text-sm md:text-base font-medium opacity-60 mb-2">${t("products.categoryLabel", lang)}: ${categoryLabel}</span>
+                               <span class="block text-primary/80 text-xl md:text-2xl mb-2 font-mono">[${id}]</span>
+                               ${name}`;
+      }
+
+      if (modalDesc) {
+        const localizedDesc =
+          lang === "id"
+            ? data.descriptionId || data.description
+            : data.description;
+        modalDesc.textContent =
+          localizedDesc || t("products.defaultDescription", lang);
+      }
+
+      if (modalDims) {
+        modalDims.textContent =
+          data.dimensions || t("products.defaultDimensions", lang);
+      }
+    }
 
     function openModal() {
       if (!modal) return;
@@ -230,30 +277,20 @@ const categories = ["ALL", "Sofa", "Chair", "Table", "Bench"];
     modalClose?.addEventListener("click", closeModal);
     modalBackdrop?.addEventListener("click", closeModal);
 
+    window.addEventListener("kjas:lang-change", () => {
+      if (activeProductData && modal && !modal.classList.contains("hidden")) {
+        renderModalText(activeProductData);
+      }
+    });
+
     productItems.forEach((item) => {
       item.addEventListener("click", () => {
         try {
           const productData = item.getAttribute("data-product");
           if (!productData) return;
           const data = JSON.parse(productData);
-
-          // Populate Data with fallbacks
-          const name = data.name || "Unnamed Product";
-          const id = data.id || "N/A";
-          
-          if (modalTitle) {
-            modalTitle.innerHTML = `<span class="block text-sm md:text-base font-medium opacity-60 mb-2">Category: ${data.category || 'Collection'}</span>
-                                   <span class="block text-primary/80 text-xl md:text-2xl mb-2 font-mono">[${id}]</span>
-                                   ${name}`;
-          }
-          
-          if (modalDesc) {
-            modalDesc.textContent = data.description || "Crafted with precision and premium materials to ensure lasting comfort and timeless elegance for your space. This piece reflects our 10 years of commitment to furniture excellence.";
-          }
-          
-          if (modalDims) {
-            modalDims.textContent = data.dimensions || "Custom dimensions available upon request";
-          }
+          activeProductData = data;
+          renderModalText(data);
 
           // Populate Images
           const images =

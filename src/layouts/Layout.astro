@@ -1,5 +1,7 @@
 ---
 import { ClientRouter } from "astro:transitions";
+const { title = "KJAS Furniture | Luxury Earthy Elegance", titleKey } =
+  Astro.props;
 ---
 
 <!doctype html>
@@ -19,7 +21,7 @@ import { ClientRouter } from "astro:transitions";
     <link rel="icon" type="image/svg+xml" href="/images/logo-kjas.jpg" />
     <meta name="viewport" content="width=device-width" />
     <meta name="generator" content={Astro.generator} />
-    <title>KJAS Furniture | Luxury Earthy Elegance</title>
+    <title>{title}</title>
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
@@ -30,6 +32,7 @@ import { ClientRouter } from "astro:transitions";
   </head>
   <body
     class="bg-background-light text-slate-800 font-sans selection:bg-primary/30 overflow-x-hidden"
+    data-i18n-page-title={titleKey}
   >
     <main id="main-content">
       <slot />
@@ -265,6 +268,14 @@ import { ClientRouter } from "astro:transitions";
 
       window.addEventListener("load", init);
       document.addEventListener("astro:page-load", init);
+    </script>
+
+    <script>
+      import { initI18n } from "../scripts/i18n.js";
+
+      document.addEventListener("DOMContentLoaded", initI18n);
+      document.addEventListener("astro:page-load", initI18n);
+      initI18n();
     </script>
   </body>
 </html>

@@ -4,7 +4,10 @@ import Navbar from "../../components/Navbar.astro";
 import Footer from "../../components/Footer.astro";
 ---
 
-<Layout title="Fabric vs. Leather Sofas: Which Best Suits Your Lifestyle?">
+<Layout
+  title="Fabric vs. Leather Sofas: Which Best Suits Your Lifestyle?"
+  titleKey="meta.articleFabricLeatherTitle"
+>
   <Navbar />
   <main class="pt-32 pb-24 bg-zinc-50 min-h-screen">
     <article
@@ -24,34 +27,38 @@ import Footer from "../../components/Footer.astro";
       >
         <!-- Main Title -->
         <h1
+          data-i18n="articles.fabricVsLeather.title"
           class="font-display text-3xl md:text-4xl font-bold text-[#6D4C41] leading-tight mb-6"
         >
           Fabric vs. Leather Sofas: Which Best Suits Your Lifestyle?
         </h1>
 
-        <p>
+        <p data-i18n="articles.fabricVsLeather.intro1">
           Choosing a sofa is more than just selecting a seat; it is a long-term
           investment in the comfort and aesthetics of your living space. At
           Kartika Jaya Ananda Sejahtera, we understand that our customers'
           biggest dilemma often boils down to one question: Fabric or Leather?
         </p>
 
-        <p>
+        <p data-i18n="articles.fabricVsLeather.intro2">
           These two materials offer very different characteristics. To help you
           make the right choice, let's break down the comparison—from durability
           to aesthetics—ensuring it perfectly aligns with your lifestyle.
         </p>
 
         <!-- Subheading 1 -->
-        <h2 class="font-display text-xl font-bold text-[#6D4C41] mt-10 mb-4">
-          Fabric vs. Leather Sofas: Which Best Suits Your Lifestyle?
+        <h2
+          data-i18n="articles.fabricVsLeather.h1"
+          class="font-display text-xl font-bold text-[#6D4C41] mt-10 mb-4"
+        >
+          Durability & Longevity
         </h2>
-        <p>
+        <p data-i18n="articles.fabricVsLeather.h1Intro">
           The longevity of a sofa largely depends on the lifestyle and
           inhabitants of your home.
         </p>
 
-        <p>
+        <p data-i18n-html="articles.fabricVsLeather.h1FabricHtml">
           <strong>Fabric Sofas:</strong> Modern materials today, such as performance
           fabrics, offer exceptional resistance to wear and tear. However, fabric
           is generally more susceptible to liquid stains and tends to absorb odors
@@ -60,7 +67,7 @@ import Footer from "../../components/Footer.astro";
           as easily as leather.
         </p>
 
-        <p>
+        <p data-i18n-html="articles.fabricVsLeather.h1LeatherHtml">
           <strong>Leather Sofas:</strong> Leather is renowned for being an incredibly
           rugged material. It is naturally hypoallergenic—meaning it doesn't harbor
           dust or pet dander—making it the premier choice for allergy sufferers. In
@@ -75,6 +82,7 @@ import Footer from "../../components/Footer.astro";
           <div class="relative flex items-center gap-4">
             <div class="flex flex-col items-center">
               <span
+                data-i18n="articles.fabricVsLeather.imgFabricLabel"
                 class="text-[#6D4C41] font-serif italic mb-2 absolute -left-20 top-10"
                 >Fabric Sofas</span
               >
@@ -102,6 +110,7 @@ import Footer from "../../components/Footer.astro";
             />
             <div class="flex flex-col items-center">
               <span
+                data-i18n="articles.fabricVsLeather.imgLeatherLabel"
                 class="text-[#6D4C41] font-serif italic mb-2 absolute -right-24 top-20"
                 >Leather Sofas</span
               >
@@ -120,15 +129,18 @@ import Footer from "../../components/Footer.astro";
         </div>
 
         <!-- Subheading 2 -->
-        <h2 class="font-display text-xl font-bold text-[#6D4C41] mt-10 mb-4">
-          Fabric vs. Leather Sofas: Which Best Suits Your Lifestyle?
+        <h2
+          data-i18n="articles.fabricVsLeather.h2"
+          class="font-display text-xl font-bold text-[#6D4C41] mt-10 mb-4"
+        >
+          Aesthetics & Interior Style
         </h2>
-        <p>
+        <p data-i18n="articles.fabricVsLeather.h2Intro">
           The visual aspect of a sofa defines the 'soul' of the room it
           inhabits.
         </p>
 
-        <p>
+        <p data-i18n-html="articles.fabricVsLeather.h2FabricHtml">
           <strong>Fabric Sofas (Limitless Variety):</strong> If you enjoy exploring
           colors and textures, fabric is the undisputed champion. It is available
           in thousands of patterns, ranging from soft pastels to bold, striking motifs.
@@ -136,7 +148,7 @@ import Footer from "../../components/Footer.astro";
           match for Scandinavian, Bohemian, or Farmhouse interior styles.
         </p>
 
-        <p>
+        <p data-i18n-html="articles.fabricVsLeather.h2LeatherHtml">
           <strong>Leather Sofas (Luxurious and Timeless):</strong> Leather radiates
           an aura of elegance, professionalism, and luxury. A deep brown leather sofa
           offers a classic, vintage feel, while black or white leather is ideal for
@@ -145,17 +157,20 @@ import Footer from "../../components/Footer.astro";
         </p>
 
         <!-- Subheading 3 -->
-        <h2 class="font-display text-xl font-bold text-[#6D4C41] mt-10 mb-4">
+        <h2
+          data-i18n="articles.fabricVsLeather.h3"
+          class="font-display text-xl font-bold text-[#6D4C41] mt-10 mb-4"
+        >
           Comfort and Maintenance
         </h2>
-        <p>
+        <p data-i18n-html="articles.fabricVsLeather.h3ComfortHtml">
           <strong>Comfort:</strong> Fabric tends to be more temperature-stable—it
           doesn't feel chilly during the rainy season and doesn't stick to the skin
           in hot weather. On the other hand, leather can feel cold when you first
           sit down and may feel slightly "stuffy" if the room lacks proper air circulation.
         </p>
 
-        <p>
+        <p data-i18n-html="articles.fabricVsLeather.h3MaintenanceHtml">
           <strong>Maintenance:</strong> Leather sofas are exceptionally easy to clean;
           a simple wipe with a damp cloth is usually enough to handle spills. Fabric
           sofas require more attention, such as regular vacuuming and the use of specialized
@@ -174,6 +189,7 @@ import Footer from "../../components/Footer.astro";
               class="w-[500px] h-64 object-cover"
             />
             <span
+              data-i18n="articles.fabricVsLeather.imgLuxuriousLabel"
               class="text-[#6D4C41] font-serif italic text-lg font-medium hidden md:block w-48 text-center pt-8"
               >Luxurious and Timeless</span
             >
@@ -183,6 +199,7 @@ import Footer from "../../components/Footer.astro";
             class="flex flex-col md:flex-row items-center gap-8 justify-end pl-12"
           >
             <span
+              data-i18n="articles.fabricVsLeather.imgVarietyLabel"
               class="text-[#6D4C41] font-serif italic text-lg font-medium hidden md:block w-48 text-center pt-16"
               >Limitless Variety</span
             >
@@ -195,25 +212,31 @@ import Footer from "../../components/Footer.astro";
         </div>
 
         <!-- Subheading 4 -->
-        <h2 class="font-display text-xl font-bold text-[#6D4C41] mt-10 mb-4">
+        <h2
+          data-i18n="articles.fabricVsLeather.h4"
+          class="font-display text-xl font-bold text-[#6D4C41] mt-10 mb-4"
+        >
           Which One Should You Choose?
         </h2>
-        <p>
+        <p data-i18n-html="articles.fabricVsLeather.h4FabricHtml">
           <strong>Choose Fabric If:</strong> You prioritize the comfort of soft textures,
           have a flexible budget, and want to perfectly match your sofa's color with
           specific room decor.
         </p>
-        <p>
+        <p data-i18n-html="articles.fabricVsLeather.h4LeatherHtml">
           <strong>Choose Leather If:</strong> You demand ease of cleaning (especially
           if you have young children), are looking for furniture that lasts for decades,
           and want to create a sophisticated, high-class living space.
         </p>
 
         <!-- Subheading 5 -->
-        <h2 class="font-display text-xl font-bold text-[#6D4C41] mt-10 mb-4">
+        <h2
+          data-i18n="articles.fabricVsLeather.h5"
+          class="font-display text-xl font-bold text-[#6D4C41] mt-10 mb-4"
+        >
           Find the Best Collection at Kartika Jaya Ananda Sejahtera
         </h2>
-        <p class="mb-12">
+        <p data-i18n="articles.fabricVsLeather.h5Desc" class="mb-12">
           Whatever your choice may be, ensure it features a sturdy frame and
           premium materials. Explore our latest collection of fabric and leather
           sofas to find the perfect relaxation partner for your family.
@@ -221,7 +244,10 @@ import Footer from "../../components/Footer.astro";
 
         <hr class="border-[#6D4C41]/30 my-8" />
 
-        <p class="font-serif italic text-[#6D4C41] text-sm md:text-base">
+        <p
+          data-i18n="articles.fabricVsLeather.closingNote"
+          class="font-serif italic text-[#6D4C41] text-sm md:text-base"
+        >
           Interested in a further consultation regarding a custom sofa? Contact
           our expert team or visit the Kartika Jaya Ananda Sejahtera showroom
           today!

@@ -7,7 +7,10 @@ import { productCategories } from "../data/products";
     class="mb-10 flex flex-col md:flex-row justify-between items-end gap-6 border-b border-primary/10 pb-8"
   >
     <div>
-      <h2 class="font-display text-5xl text-primary font-bold">
+      <h2
+        data-i18n="products.sectionTitle"
+        class="font-display text-5xl text-primary font-bold"
+      >
         KJAS PRODUCTS
       </h2>
     </div>
@@ -15,7 +18,7 @@ import { productCategories } from "../data/products";
       href="/products"
       class="flex items-center gap-2 text-primary font-medium cursor-pointer hover:gap-4 transition-all"
     >
-      <span>MORE INFORMATION</span>
+      <span data-i18n="products.moreInfo">MORE INFORMATION</span>
       <span class="material-icons-outlined">south_east</span>
     </a>
   </div>
@@ -115,6 +118,7 @@ import { productCategories } from "../data/products";
           class="bg-white/50 p-5 md:p-6 rounded-2xl border border-[#8B4513]/5"
         >
           <p
+            data-i18n="products.descriptionLabel"
             class="font-bold text-[10px] md:text-xs uppercase tracking-widest text-[#8B4513]/60 mb-2 md:mb-3"
           >
             Description
@@ -129,6 +133,7 @@ import { productCategories } from "../data/products";
           class="bg-white/50 p-5 md:p-6 rounded-2xl border border-[#8B4513]/5"
         >
           <p
+            data-i18n="products.dimensionsLabel"
             class="font-bold text-[10px] md:text-xs uppercase tracking-widest text-[#8B4513]/60 mb-2 md:mb-3"
           >
             Dimensions
@@ -158,6 +163,8 @@ import { productCategories } from "../data/products";
   import "swiper/css/pagination";
   import "swiper/css/thumbs";
   import "swiper/css/effect-fade";
+  import { getLang, t } from "../scripts/i18n.js";
+  import { categoryTranslations } from "../i18n/translations.js";
 
   function init() {
     try {
@@ -211,6 +218,40 @@ import { productCategories } from "../data/products";
 
     let gallerySwiper = null;
     let thumbsSwiper = null;
+    let activeProductData = null;
+
+    function renderModalText(data) {
+      if (!data) return;
+      const lang = getLang();
+      const name = data.name || t("products.unnamedProduct", lang);
+      const id = data.id || "N/A";
+      const categoryLabel =
+        (data.category && categoryTranslations[lang]?.[data.category]) ||
+        data.category ||
+        t("products.collectionFallback", lang);
+
+      if (modalTitle) {
+        modalTitle.innerHTML = `<div class="flex items-center gap-3 mb-4">
+                          <span class="px-3 py-1 bg-[#8B4513]/10 text-[#8B4513] text-[10px] md:text-xs font-bold uppercase tracking-[0.2em] rounded-full">${categoryLabel}</span>
+                          <span class="text-primary/40 text-sm md:text-base font-mono tracking-wider">[${id}]</span>
+                        </div>
+                        <span class="block text-[#8B4513] font-display text-3xl md:text-5xl font-bold leading-tight">${name}</span>`;
+      }
+
+      if (modalDesc) {
+        const localizedDesc =
+          lang === "id"
+            ? data.descriptionId || data.description
+            : data.description;
+        modalDesc.textContent =
+          localizedDesc || t("products.defaultDescription", lang);
+      }
+
+      if (modalDims) {
+        modalDims.textContent =
+          data.dimensions || t("products.defaultDimensions", lang);
+      }
+    }
 
     function openModal() {
       if (!modal) return;
@@ -237,35 +278,20 @@ import { productCategories } from "../data/products";
     modalClose?.addEventListener("click", closeModal);
     modalBackdrop?.addEventListener("click", closeModal);
 
+    window.addEventListener("kjas:lang-change", () => {
+      if (activeProductData && modal && !modal.classList.contains("hidden")) {
+        renderModalText(activeProductData);
+      }
+    });
+
     productItems.forEach((item) => {
       item.addEventListener("click", () => {
         try {
           const productData = item.getAttribute("data-product");
           if (!productData) return;
           const data = JSON.parse(productData);
-
-          // Populate Data with fallbacks
-          const name = data.name || "Unnamed Product";
-          const id = data.id || "N/A";
-
-          if (modalTitle) {
-            modalTitle.innerHTML = `<div class="flex items-center gap-3 mb-4">
-                              <span class="px-3 py-1 bg-[#8B4513]/10 text-[#8B4513] text-[10px] md:text-xs font-bold uppercase tracking-[0.2em] rounded-full">${data.category || "Collection"}</span>
-                              <span class="text-primary/40 text-sm md:text-base font-mono tracking-wider">[${id}]</span>
-                            </div>
-                            <span class="block text-[#8B4513] font-display text-3xl md:text-5xl font-bold leading-tight">${name}</span>`;
-          }
-
-          if (modalDesc) {
-            modalDesc.textContent =
-              data.description ||
-              "Crafted with precision and premium materials to ensure lasting comfort and timeless elegance for your space. This piece reflects our 10 years of commitment to furniture excellence.";
-          }
-
-          if (modalDims) {
-            modalDims.textContent =
-              data.dimensions || "Custom dimensions available upon request";
-          }
+          activeProductData = data;
+          renderModalText(data);
 
           // Populate Images
           const images =

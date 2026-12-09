@@ -20,8 +20,9 @@ const { project, nextProjectSlug } = Astro.props;
   <div class="fixed top-6 left-6 z-50 flex items-center gap-4">
     <a
       href="/#project"
+      data-i18n-aria="project.backAria"
       class="bg-white/90 backdrop-blur-md p-3 rounded-full shadow-lg text-zinc-800 hover:bg-zinc-800 hover:text-white transition-all duration-300 group ring-1 ring-black/5"
-      aria-label="Kembali ke Proyek"
+      aria-label="Back to Projects"
     >
       <span
         class="material-icons-outlined text-2xl group-hover:-translate-x-1 transition-transform"
@@ -32,14 +33,42 @@ const { project, nextProjectSlug } = Astro.props;
       href={`/project/${nextProjectSlug}`}
       class="bg-white/90 backdrop-blur-md px-6 py-3 rounded-full shadow-lg text-zinc-800 hover:bg-zinc-800 hover:text-white transition-all duration-300 flex items-center gap-3 group ring-1 ring-black/5"
     >
-      <span class="text-xs font-bold tracking-[0.2em] uppercase"
-        >Proyek Berikutnya</span
+      <span
+        data-i18n="project.nextProject"
+        class="text-xs font-bold tracking-[0.2em] uppercase"
+        >Next Project</span
       >
       <span
         class="material-icons-outlined text-xl group-hover:translate-x-1 transition-transform"
         >arrow_forward</span
       >
     </a>
+  </div>
+
+  <!-- Language Switcher - Top Right Fixed -->
+  <div class="fixed top-6 right-6 z-50">
+    <div
+      class="inline-flex items-center rounded-full border border-primary/20 bg-white/90 backdrop-blur-md p-1 shadow-lg ring-1 ring-black/5"
+      role="group"
+      aria-label="Language switcher"
+    >
+      <button
+        type="button"
+        data-lang-switch="id"
+        aria-pressed="false"
+        class="px-3 py-1.5 rounded-full text-xs font-semibold tracking-wider text-slate-600 hover:text-primary transition-all duration-200"
+      >
+        ID
+      </button>
+      <button
+        type="button"
+        data-lang-switch="en"
+        aria-pressed="true"
+        class="px-3 py-1.5 rounded-full text-xs font-semibold tracking-wider bg-primary text-white shadow-sm transition-all duration-200"
+      >
+        EN
+      </button>
+    </div>
   </div>
 
   <!-- Main Content Wrapper - Full Screen Split -->
@@ -102,11 +131,12 @@ const { project, nextProjectSlug } = Astro.props;
     >
       <div class="p-8 lg:p-16 flex flex-col min-h-full justify-center">
         <!-- Header -->
-        <div class="mb-12">
+        <div class="mb-12 pt-16 lg:pt-0">
           <h1 class="flex flex-col items-start leading-none text-zinc-900 mb-6">
             <span
+              data-i18n="project.headingPrefix"
               class="font-['Great_Vibes'] text-4xl lg:text-5xl text-[#8B572A] mb-2"
-              >Proyek</span
+              >Project</span
             >
             <span
               class="font-sans text-4xl lg:text-6xl font-bold tracking-tight uppercase"
@@ -120,11 +150,14 @@ const { project, nextProjectSlug } = Astro.props;
         <div class="space-y-10">
           <div>
             <h2
+              data-i18n="project.descriptionLabel"
               class="text-sm font-bold uppercase tracking-[0.2em] text-[#8B572A] mb-4"
             >
-              Deskripsi
+              Description
             </h2>
             <p
+              data-lang-en={project.description}
+              data-lang-id={project.descriptionId || project.description}
               class="text-base lg:text-lg leading-relaxed text-zinc-600 text-justify font-light"
             >
               {project.description}
@@ -133,16 +166,22 @@ const { project, nextProjectSlug } = Astro.props;
 
           <div>
             <h2
+              data-i18n="project.furnitureLabel"
               class="text-sm font-bold uppercase tracking-[0.2em] text-[#8B572A] mb-4"
             >
-              Item Furnitur
+              Furniture Items
             </h2>
             <ul class="grid grid-cols-1 gap-3">
               {
-                project.furniture.map((item) => (
+                project.furniture.map((item, idx) => (
                   <li class="flex items-start text-zinc-700 font-medium">
                     <span class="w-2 h-2 bg-[#8B572A] rounded-full mr-3 mt-2 flex-shrink-0" />
-                    {item}
+                    <span
+                      data-lang-en={item}
+                      data-lang-id={project.furnitureId?.[idx] || item}
+                    >
+                      {item}
+                    </span>
                   </li>
                 ))
               }
@@ -156,17 +195,19 @@ const { project, nextProjectSlug } = Astro.props;
         >
           <div>
             <h4
+              data-i18n="project.yearLabel"
               class="text-xs font-bold text-zinc-400 uppercase tracking-wider mb-2"
             >
-              Tahun
+              Year
             </h4>
             <p class="text-lg font-semibold text-zinc-900">{project.year}</p>
           </div>
           <div>
             <h4
+              data-i18n="project.clientLabel"
               class="text-xs font-bold text-zinc-400 uppercase tracking-wider mb-2"
             >
-              Klien
+              Client
             </h4>
             <p class="text-lg font-semibold text-zinc-900 uppercase">
               {project.client}

@@ -16,6 +16,7 @@
     <div class="flex-1 space-y-8">
       <div class="mb-12">
         <h2
+          data-i18n-html="trust.titleHtml"
           class="font-display text-5xl md:text-6xl text-primary font-bold leading-tight"
         >
           Why Trust<br /><span class="italic text-slate-800">Our Company?</span>
@@ -27,39 +28,73 @@
           [
             {
               icon: "verified",
+              titleKey: "trust.item1Title",
               title: "Guaranteed Product Quality",
               items: [
-                "Using a strong frame (selected wood/steel) that will last for years.",
-                "Soft foam that doesn't deflate easily and is comfortable.",
-                "Neat and detailed finishing done to a high standard.",
+                {
+                  key: "trust.item1List1",
+                  text: "Using a strong frame (selected wood/steel) that will last for years.",
+                },
+                {
+                  key: "trust.item1List2",
+                  text: "Soft foam that doesn't deflate easily and is comfortable for long-term use.",
+                },
+                {
+                  key: "trust.item1List3",
+                  text: "Neat and detailed finishing done to a high standard.",
+                },
               ],
             },
             {
               icon: "local_shipping",
+              titleKey: "trust.item2Title",
               title: "On-Time Delivery",
               items: [
-                "Well-scheduled production process with clear communication.",
-                "Commitment to delivery deadlines.",
+                {
+                  key: "trust.item2List1",
+                  text: "Well-scheduled production process with clear communication.",
+                },
+                {
+                  key: "trust.item2List2",
+                  text: "Commitment to delivery deadlines.",
+                },
               ],
             },
             {
               icon: "factory",
+              titleKey: "trust.item3Title",
               title: "Direct Production",
               items: [
-                "No intermediaries, more competitive prices.",
-                "Stricter quality control processes in-factory.",
-                "Can directly adapt to customer needs.",
+                {
+                  key: "trust.item3List1",
+                  text: "No intermediaries, more competitive prices.",
+                },
+                {
+                  key: "trust.item3List2",
+                  text: "Stricter quality control processes in-factory.",
+                },
+                {
+                  key: "trust.item3List3",
+                  text: "Can directly adapt to customer needs.",
+                },
               ],
             },
             {
               icon: "design_services",
+              titleKey: "trust.item4Title",
               title: "Customizable",
               items: [
-                "Size, color, material, and design can be customized.",
-                "Suitable for homes, apartments, hotels, cafes, and offices.",
+                {
+                  key: "trust.item4List1",
+                  text: "Size, color, material, and design can be customized.",
+                },
+                {
+                  key: "trust.item4List2",
+                  text: "Suitable for homes, apartments, hotels, cafes, and offices.",
+                },
               ],
             },
-          ].map((item, index) => (
+          ].map((item) => (
             <div class="bg-primary text-white p-6 rounded-2xl shadow-lg cursor-pointer group hover:bg-primary/90 transition-all duration-300 accordion-item">
               <div class="flex items-center justify-between pointer-events-none">
                 <div class="flex items-center gap-5">
@@ -68,7 +103,9 @@
                       {item.icon}
                     </span>
                   </div>
-                  <p class="font-bold text-lg select-none">{item.title}</p>
+                  <p data-i18n={item.titleKey} class="font-bold text-lg select-none">
+                    {item.title}
+                  </p>
                 </div>
                 <span class="material-icons-outlined transform transition-transform duration-300 accordion-icon">
                   expand_more
@@ -78,7 +115,7 @@
                 <div class="overflow-hidden">
                   <ul class="text-xs text-primary-100/90 space-y-1.5 list-disc pl-16 pt-4 marker:text-white/50 leading-relaxed">
                     {item.items.map((listItem) => (
-                      <li>{listItem}</li>
+                      <li data-i18n={listItem.key}>{listItem.text}</li>
                     ))}
                   </ul>
                 </div>
